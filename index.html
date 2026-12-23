@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games Night</title>
+<style>
+:root {
+ color-scheme:dark;
+ --paper:#101119; --panel:#191b26; --raised:#232536; --rule:#34374a;
+ --ink:#f7f7fd; --text:#d4d5e1; --subtle:#b5b8cb; --mint:#82f2cf;
+ --violet:#c3b1ff; --sky:#9accff; --glow:#412e775e; --aqua:#12786a38;
+ --grid:#c3b1ff0c; --measure:49rem; --pad:clamp(1.15rem,5vw,3.25rem);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:400 clamp(1.05rem,1.5vw,1.17rem)/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint);color:var(--paper)}
+header{background:radial-gradient(ellipse at 87% 0%,var(--glow),transparent 65%),radial-gradient(ellipse at 6% 93%,var(--aqua),transparent 54%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;border-bottom:1px solid var(--rule)}
+header>div,section{width:min(var(--measure),100% - 2 * var(--pad));margin:auto}
+header>div{padding-block:clamp(3rem,7.5vw,6.75rem) clamp(2.5rem,6vw,5rem)}
+header p{max-width:65ch}
+h1,h2,h3,h4{margin:0;color:var(--ink);text-wrap:balance;line-height:1.13;letter-spacing:-.038em;break-after:avoid}
+h1{font-size:clamp(1.88rem,4.3vw,3.3rem);font-weight:700;margin-bottom:1.8rem;letter-spacing:-.045em}
+h1 strong{color:var(--mint);font-weight:inherit}
+section{--accent:var(--mint);padding-block:clamp(2.6rem,6.3vw,4.6rem)}
+section:nth-of-type(3n+2){--accent:var(--violet)}
+section:nth-of-type(3n){--accent:var(--sky)}
+section+section{border-top:1px solid var(--rule)}
+h2{font-size:clamp(1.8rem,4.2vw,2.65rem);margin-bottom:1.5rem}
+h2 span,h3{color:var(--accent)}
+h3{font-size:clamp(1.45rem,3.2vw,1.9rem);margin:2.4rem 0 1.2rem}
+h4{font-size:clamp(1.35rem,2.8vw,1.65rem);letter-spacing:-.027em}
+p,ul,ol{margin:1em 0;text-wrap:pretty}
+ul,ol{padding-left:1.45em}
+li+li{margin-top:.28em}
+li::marker{color:var(--accent);font-weight:bold}
+strong{color:var(--ink)}
+a{color:var(--sky);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:var(--mint)}
+.note{color:var(--subtle);font-size:.85em}
+article,blockquote{margin:1.35rem 0 0;border-radius:1.15rem;padding:clamp(1.2rem,4vw,2rem);background:var(--panel);border:1px solid var(--rule)}
+article p{margin:.73em 0}
+article h4+p:has(>strong:only-child){margin:.5rem 0 1rem;font-size:.88em;font-variant-numeric:tabular-nums}
+article h4+p strong{color:var(--accent);font-weight:600}
+blockquote{margin:1.6rem 0;border-left:4px solid var(--accent)}
+blockquote p:first-child{margin-top:0;color:var(--ink);font-size:1.13em}
+hr{border:0;border-top:1px solid var(--rule);margin:3rem 0}
+.table-wrap{margin:1.65rem 0;border:1px solid var(--rule);border-radius:1rem;overflow:hidden;background:var(--panel);break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:.92em;font-variant-numeric:tabular-nums;line-height:1.45}
+th,td{padding:.87em 1.05em;text-align:left;vertical-align:top}
+th{background:var(--raised);color:var(--accent);font-weight:650}
+td{border-top:1px solid var(--rule)}
+td:first-child{color:var(--ink);font-weight:500}
+#part-4 td:first-child{width:32%}
+#part-7 td:first-child{width:20%}
+#part-10>p:last-child{color:var(--accent);font-weight:650;font-size:1.35em;letter-spacing:-.025em;margin-top:1.4em}
+header p:last-child,article>:last-child,blockquote>:last-child,section>:last-child{margin-bottom:0}
+@media(max-width:600px){
+ table{font-size:clamp(.8rem,3.48vw,.94rem)}
+ td,th{padding:.82em .59em;overflow-wrap:anywhere}
+ #part-5 table{font-size:clamp(.72rem,3.24vw,.93rem)}
+ #part-5 td,#part-5 th{padding-inline:.38em}
+ .table-wrap{margin-inline:-.38rem}
+ h3{margin-top:1.9rem}
+ article,blockquote{margin-inline:-.35rem}
+}
+@media print{
+ :root{color-scheme:light;--paper:white;--panel:white;--ink:black;--text:black;--mint:#145748;--violet:#49377e;--sky:#174c7d;--subtle:#444;--rule:#ccc;--raised:#eee;--pad:0px}
+ body{font-size:11pt}
+ header{background:none}
+ header>div,section{padding-block:1rem}
+ h1{font-size:23pt}h2{font-size:19pt}h3,h4{font-size:15pt}
+ article,blockquote,tr{break-inside:avoid}
+ article{padding:1rem}
+}
+</style>
+</head>
+<body>
+<main><header><div><h1>I'd create <strong>the app you open when you and your friends are bored, regardless of whether you're sitting next to each other or living in different countries.</strong></h1>
+<p>I actually think there's a substantial opportunity here. Having looked into Plato, I think it's done an excellent job of proving the demand, but there's considerably more that could be done with the concept.</p>
+<p>My vision would be a combination of a games arcade, a private clubhouse and a virtual games night.</p></div></header>
+<section id="part-1"><h2><span>1.</span> How big is Plato actually?</h2>
+<p>It's considerably bigger than I expected.</p>
+<p>In December 2026, Plato published its <a href="https://platoapp.com/en/news?offset=0">10th anniversary announcement</a>.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Plato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifetime downloads</td>
+<td style="text-align:right">150 million+</td>
+</tr>
+<tr>
+<td>Monthly players</td>
+<td style="text-align:right">10 million+*</td>
+</tr>
+<tr>
+<td>Daily players</td>
+<td style="text-align:right">1 million+</td>
+</tr>
+<tr>
+<td>Games available</td>
+<td style="text-align:right">57</td>
+</tr>
+<tr>
+<td>Games played in 2026 by its anniversary</td>
+<td style="text-align:right">1.7 billion+</td>
+</tr>
+<tr>
+<td>Games started every second</td>
+<td style="text-align:right">57</td>
+</tr>
+<tr>
+<td>iPhone app size</td>
+<td style="text-align:right">344.6 MB</td>
+</tr>
+<tr>
+<td>Launched</td>
+<td style="text-align:right">December 2016</td>
+</tr>
+</tbody>
+</table></div><p class="note">*Monthly players come from <a href="https://platoapp.com/en/careers/great-people-wanted">Plato's recruitment page</a>. App size comes from the <a href="https://apps.apple.com/gb/app/plato-fun-multiplayer-games/id1054747306">UK App Store</a>.</p>
+<p>And you were right about word of mouth. Plato explicitly says that most of its growth came through word of mouth.</p><h3>How much money does Plato make?</h3>
+<p>Sensor Tower's recent worldwide estimates suggest the following.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th style="text-align:right">Estimated monthly revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://app.sensortower.com/overview/1054747306?country=FR">Apple App Store</a></td>
+<td style="text-align:right">$100,000 to $500,000</td>
+</tr>
+<tr>
+<td><a href="https://app.sensortower.com/overview/com.plato.android?country=CO">Google Play</a></td>
+<td style="text-align:right">$100,000 to $500,000</td>
+</tr>
+<tr>
+<td><strong>Combined monthly</strong></td>
+<td style="text-align:right"><strong>$200,000 to $1 million</strong></td>
+</tr>
+<tr>
+<td><strong>Annualised</strong></td>
+<td style="text-align:right"><strong>$2.4 million to $12 million</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>My working assumption would be around <strong>$5 million to $7 million a year</strong> in app-store revenue, somewhere around the middle of that very broad range.</p>
+<p>That's an estimate. I couldn't establish its actual accounts, lifetime revenue or profitability. It may also generate additional revenue outside the app stores.</p>
+<p>What's particularly interesting is that Plato has achieved this while offering free games without intrusive advertising or pay-to-win mechanics.</p></section>
+<section id="part-2"><h2><span>2.</span> Does Plato have any real competitors?</h2>
+<p>It does, although I understand why you feel it doesn't.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Competitor</th>
+<th>What it offers</th>
+<th>Where I'd see an opening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://apps.apple.com/gb/app/gamepigeon/id1124197642">GamePigeon</a></td>
+<td>Mini games inside iMessage</td>
+<td>Restricted to Apple's ecosystem</td>
+</tr>
+<tr>
+<td><a href="https://bunch.live/games">Bunch</a></td>
+<td>Games with friends over voice chat</td>
+<td>Less emphasis on a comprehensive arcade</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.game.friends.us">TopTop</a></td>
+<td>Social gaming, voice rooms and mini games</td>
+<td>More emphasis on meeting people</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.haegin.playtogether">Play Together</a></td>
+<td>Virtual worlds and social mini games</td>
+<td>A more involved gaming experience</td>
+</tr>
+<tr>
+<td>Plato</td>
+<td>Lightweight multiplayer games and messaging</td>
+<td>Considerable room for more ambitious cooperative games</td>
+</tr>
+</tbody>
+</table></div>
+<p>I think Plato is still the closest to what you're describing.</p>
+<p>Looking through its <a href="https://platoapp.com/en/games">entire games catalogue</a>, there's a clear emphasis on traditional competitive games. It has some interesting original titles and even a cooperative RPG, but I think <strong>genuine cooperative gameplay is the biggest opportunity.</strong></p>
+<p>There are so many games where you can beat your friend. There are far fewer where you desperately need your friend to succeed.</p>
+<p>That's where I'd concentrate.</p></section>
+<section id="part-3"><h2><span>3.</span> The vision</h2>
+<p>I'd give the app six different gaming worlds.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>World</th>
+<th>Experience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The Arcade</strong></td>
+<td>Fast, addictive, skill-based games</td>
+</tr>
+<tr>
+<td><strong>The Table</strong></td>
+<td>Classic board and card games</td>
+</tr>
+<tr>
+<td><strong>The Playground</strong></td>
+<td>Ridiculous physics and party games</td>
+</tr>
+<tr>
+<td><strong>The Vault</strong></td>
+<td>Heists, puzzles and cooperative missions</td>
+</tr>
+<tr>
+<td><strong>The Arena</strong></td>
+<td>Competitive sports and battles</td>
+</tr>
+<tr>
+<td><strong>After Hours</strong></td>
+<td>Social deduction, deception and friendship games</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each world would have its own personality, colour palette, sounds and atmosphere.</p>
+<p>You could open the app for a two-minute game of pool or spend an entire Friday evening completing missions with four friends.</p></section>
+<section id="part-4"><h2><span>4.</span> The games I'd invent</h2>
+<p>These are the games I'd want people downloading the app specifically to play.</p><h3>Cooperative games</h3>
+<article><h4>01. The Heist</h4>
+<p><strong>2–6 players · 5–10 minutes</strong></p>
+<p>You're robbing a bank together.</p><ul>
+<li>One friend is watching the security cameras.</li>
+<li>One is cracking the safe.</li>
+<li>One is navigating the building.</li>
+<li>One is controlling the getaway vehicle.</li>
+<li>Another is distracting the guards.</li>
+</ul>
+<p>Everyone sees something different on their phone.</p>
+<p>The person inside the bank might be shouting for someone to open a door while the person watching the cameras is trying to explain that a guard is approaching.</p>
+<p>Different banks, museums, casinos, trains and private islands.</p>
+<p>This would be my flagship game.</p></article>
+<article><h4>02. Blind Driver</h4>
+<p><strong>2–4 players · 2 minutes</strong></p>
+<p>You're driving a car, but you can't see the road.</p>
+<p>Your friend can see the road but can't control the car.</p>
+<p>They have to direct you through traffic, obstacles, bridges and ridiculous shortcuts.</p>
+<p>You could also race against another pair of friends.</p></article>
+<article><h4>03. Yesterday &amp; Tomorrow</h4>
+<p><strong>2 players · 5–10 minutes</strong></p>
+<p>You're both trapped in the same house, 50 years apart.</p>
+<p>One player is in the past. The other is in the future.</p>
+<p>Whatever happens in the past changes the future.</p>
+<p>Plant a seed and your friend finds a tree they can climb. Hide a key under a floorboard and they can retrieve it decades later.</p>
+<p>You have to work together to escape.</p>
+<p>This could become an entire series of episodic adventures.</p></article>
+<article><h4>04. Carry On</h4>
+<p><strong>2–4 players · 3 minutes</strong></p>
+<p>You're all carrying the same ridiculously heavy object.</p>
+<p>A grand piano. A wedding cake. A sleeping dinosaur. A priceless statue.</p>
+<p>Each player controls one corner.</p>
+<p>You have to navigate staircases, moving platforms, traffic and narrow doorways without destroying it.</p>
+<p>The physics would make this hilarious.</p></article>
+<article><h4>05. Mayday</h4>
+<p><strong>2–6 players · 5 minutes</strong></p>
+<p>You're operating a submarine that's falling apart.</p>
+<p>Someone has to steer. Someone has to repair leaks. Someone manages oxygen. Someone operates the sonar.</p>
+<p>Every 30 seconds something else goes wrong.</p>
+<p>Players have to physically move between stations, help each other and decide which emergencies to prioritise.</p></article>
+<article><h4>06. One Brain</h4>
+<p><strong>2–4 players · 90 seconds</strong></p>
+<p>Everyone controls a different part of the same character.</p>
+<p>One person controls the legs. Another controls the arms. Another controls the head.</p>
+<p>Together you have to complete ordinary tasks.</p><ul>
+<li>Make a sandwich.</li>
+<li>Walk a dog.</li>
+<li>Get dressed.</li>
+<li>Carry a drink across a restaurant.</li>
+<li>Win a boxing match.</li>
+</ul>
+<p>I'd make the animation deliberately expressive and slightly ridiculous.</p></article>
+<article><h4>07. Last Train</h4>
+<p><strong>2–6 players · 6 minutes</strong></p>
+<p>You're aboard a moving train travelling through a collapsing world.</p>
+<p>Players have to collect resources, repair the train, rescue passengers and decide which stations to stop at.</p>
+<p>Every decision affects the journey.</p>
+<p>You can leave a friend behind, but then someone might have to go back and rescue them.</p></article>
+<article><h4>08. The Blackout</h4>
+<p><strong>2–5 players · 5 minutes</strong></p>
+<p>You're trapped inside a dark building with something hunting you.</p>
+<p>Only one player has a torch. Another has the map. Another can hear the creature. Another holds the keys.</p>
+<p>You have to coordinate without making too much noise.</p>
+<p>I'd include an optional mode where speaking too loudly into your microphone attracts the creature.</p></article><hr/><h3>Social and friendship games</h3>
+<p>These could be the biggest drivers of word of mouth.</p>
+<article><h4>09. The Alibi</h4>
+<p><strong>4–10 players · 5 minutes</strong></p>
+<p>Two friends are secretly accused of committing a fictional crime together.</p>
+<p>They have 45 seconds to agree on their alibi.</p>
+<p>They're then separated and interrogated by everyone else.</p>
+<p>What did you order? Who paid? What colour was the car? Where were you sitting?</p>
+<p>The group tries to expose inconsistencies.</p></article>
+<article><h4>10. Who Said That?</h4>
+<p><strong>3–12 players · 3 minutes</strong></p>
+<p>Everyone anonymously answers the same question.</p>
+<p>The answers are revealed, and everyone has to guess who wrote what.</p>
+<p>Questions could range from completely innocent to absolutely outrageous, depending on the selected pack.</p>
+<p>The better you know your friends, the more entertaining it becomes.</p></article>
+<article><h4>11. The Impostor Artist</h4>
+<p><strong>4–10 players · 3 minutes</strong></p>
+<p>Everyone is drawing one section of the same picture.</p>
+<p>Everyone knows what they're drawing except one person.</p>
+<p>That person has to blend in without exposing themselves.</p>
+<p>At the end, the drawing is revealed and everyone votes.</p></article>
+<article><h4>12. Mind Meld</h4>
+<p><strong>2–8 players · 60 seconds</strong></p>
+<p>Two players receive a category and secretly submit a word.</p>
+<p>If they submit different words, those two words become the next prompt.</p>
+<p>You keep going until both players independently arrive at the same answer.</p>
+<p>The app tracks which friends are most in sync.</p></article>
+<article><h4>13. The Courtroom</h4>
+<p><strong>4–12 players · 5 minutes</strong></p>
+<p>One friend is put on trial for something ridiculous.</p>
+<p>For example, consistently saying they're five minutes away when they're still at home.</p>
+<p>Everyone gets a role, including the judge, defence, prosecution, witnesses and jury.</p>
+<p>Players receive absurd evidence cards and have to improvise their arguments.</p>
+<p>Friends could also submit their own fictional cases.</p></article>
+<article><h4>14. Trust Issues</h4>
+<p><strong>3–8 players · 4 minutes</strong></p>
+<p>Everyone is trying to escape an island together.</p>
+<p>At various moments, players privately decide whether to contribute resources to the group or secretly keep them.</p>
+<p>Nobody knows who has been selfish until the end.</p>
+<p>The final reveal shows every decision each person made.</p></article>
+<article><h4>15. Fake News</h4>
+<p><strong>3–10 players · 3 minutes</strong></p>
+<p>Players receive an obscure but real fact with a missing detail.</p>
+<p>Everyone invents a convincing answer.</p>
+<p>The real answer is mixed in with the fake ones, and players vote.</p>
+<p>You earn points for identifying the truth and convincing friends that your lie is real.</p></article>
+<article><h4>16. The Friendship Test</h4>
+<p><strong>2–12 players · 3 minutes</strong></p>
+<p>One player answers a series of questions about themselves. Everyone else predicts their answers.</p>
+<p>Over time, the app builds a playful picture of who knows whom best.</p>
+<p>You could have couples, siblings, best friends and group editions.</p></article><hr/><h3>Competitive arcade games</h3>
+<p>These are the games people would play repeatedly while chatting.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>17. Floor Wars</strong></td>
+<td>A collapsing tiled arena where players paint territory and knock each other off.</td>
+</tr>
+<tr>
+<td><strong>18. Pocket Royale</strong></td>
+<td>An eight-player survival battle compressed into 90 seconds.</td>
+</tr>
+<tr>
+<td><strong>19. Magnetic</strong></td>
+<td>Change your magnetic polarity to attract, repel and launch opponents into hazards.</td>
+</tr>
+<tr>
+<td><strong>20. Rope Rivals</strong></td>
+<td>Swing through an obstacle course while cutting shortcuts and sabotaging opponents.</td>
+</tr>
+<tr>
+<td><strong>21. Tiny Tanks</strong></td>
+<td>Destructible environments, bouncing projectiles and simultaneous turns.</td>
+</tr>
+<tr>
+<td><strong>22. Last Light</strong></td>
+<td>The arena goes dark every few seconds. You have to predict where everyone moved.</td>
+</tr>
+<tr>
+<td><strong>23. Paint Panic</strong></td>
+<td>Two teams fight to cover a miniature city in their colour.</td>
+</tr>
+<tr>
+<td><strong>24. Gravity Shift</strong></td>
+<td>Players can rotate gravity for the entire arena, including their opponents.</td>
+</tr>
+<tr>
+<td><strong>25. Hot Potato</strong></td>
+<td>Pass an increasingly unstable object between players using throws, tackles and tricks.</td>
+</tr>
+<tr>
+<td><strong>26. Ricochet</strong></td>
+<td>A competitive shooting puzzle where every shot must bounce off a surface first.</td>
+</tr>
+<tr>
+<td><strong>27. Copycat</strong></td>
+<td>One player creates an obstacle course through their movements. Everyone else has to replicate it.</td>
+</tr>
+<tr>
+<td><strong>28. Shrink</strong></td>
+<td>Every time you score, your character gets smaller and faster, but increasingly difficult to control.</td>
+</tr>
+</tbody>
+</table></div><hr/><h3>Strategy and longer games</h3>
+<p>I'd also want games that continue throughout the day, giving people a reason to reopen the app.</p>
+<article><h4>29. Kingdoms</h4>
+<p>Every friend starts with a small kingdom on a shared map.</p>
+<p>Trade resources, form alliances, build armies and negotiate peace.</p>
+<p>A complete game lasts anywhere from 30 minutes to seven days, depending on the selected mode.</p></article>
+<article><h4>30. Tycoon Wars</h4>
+<p>Each friend starts a competing business in the same miniature city.</p>
+<p>Open restaurants, hotels, supermarkets or transport companies.</p>
+<p>Players compete for customers, acquire property and respond to random economic events.</p></article>
+<article><h4>31. The Expedition</h4>
+<p>Your group is exploring an unknown continent.</p>
+<p>Every player gets a limited number of actions per day.</p>
+<p>Discover ruins, solve mysteries and unlock new regions together.</p>
+<p>The entire group slowly uncovers a shared map.</p></article>
+<article><h4>32. Perfect Crime</h4>
+<p>One player secretly plans a fictional crime by selecting locations, timings and actions.</p>
+<p>Everyone else becomes a detective.</p>
+<p>Clues are gradually released, and the detectives have to reconstruct what happened before time runs out.</p></article>
+<article><h4>33. Build &amp; Break</h4>
+<p>Each player builds a miniature fortress.</p>
+<p>Your friend then attempts to destroy it using a limited selection of tools and projectiles.</p>
+<p>You can watch a replay of their attempt afterwards.</p></article>
+<article><h4>34. Ghost Race</h4>
+<p>You complete a short obstacle course and send your run to a friend.</p>
+<p>They race against your recorded performance whenever they're available.</p>
+<p>They can then send their improved run back.</p>
+<p>Imagine a rivalry that continues for weeks without either person needing to be online simultaneously.</p></article></section>
+<section id="part-5"><h2><span>5.</span> The classics</h2>
+<p>I'd absolutely keep the classics. They're what make the app dependable when nobody wants to learn something new.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Board games</th>
+<th>Card games</th>
+<th>Sports</th>
+<th>Casual games</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chess</td>
+<td>Crazy Eights</td>
+<td>8-Ball Pool</td>
+<td>Four in a Row</td>
+</tr>
+<tr>
+<td>Checkers</td>
+<td>Spades</td>
+<td>9-Ball Pool</td>
+<td>Sea Battle</td>
+</tr>
+<tr>
+<td>Ludo</td>
+<td>Hearts</td>
+<td>Mini Golf</td>
+<td>Word Search Duel</td>
+</tr>
+<tr>
+<td>Backgammon</td>
+<td>Gin Rummy</td>
+<td>Darts</td>
+<td>Drawing &amp; Guessing</td>
+</tr>
+<tr>
+<td>Dominoes</td>
+<td>Blackjack</td>
+<td>Bowling</td>
+<td>Trivia</td>
+</tr>
+<tr>
+<td>Mancala</td>
+<td>Poker</td>
+<td>Table Football</td>
+<td>Bingo</td>
+</tr>
+<tr>
+<td>Reversi</td>
+<td>Go Fish</td>
+<td>Basketball</td>
+<td>Dots and Boxes</td>
+</tr>
+<tr>
+<td>Carrom</td>
+<td>President</td>
+<td>Archery</td>
+<td>Hangman</td>
+</tr>
+</tbody>
+</table></div>
+<p>That gives us <strong>32 classics and 34 more distinctive game concepts</strong>, taking the eventual catalogue to 66 games.</p>
+<p>I'd also introduce optional variations of the classics.</p><ul>
+<li><strong>Pool After Dark</strong> has moving pockets, portals and unusual table shapes.</li>
+<li><strong>Chaos Chess</strong> gives each player three special abilities.</li>
+<li><strong>Battle Golf</strong> lets you interfere with your opponent's course.</li>
+<li><strong>Team Ludo</strong> lets partners rescue each other's pieces.</li>
+<li><strong>Double Trouble</strong> makes two players control opposite ends of the same table football team.</li>
+<li><strong>Survival Bowling</strong> eliminates the lowest-scoring player after each round.</li>
+</ul>
+<p>Every classic would retain its normal rules as a separate mode.</p></section>
+<section id="part-6"><h2><span>6.</span> How I would make the app feel</h2>
+<p>This is where I think we could really differentiate ourselves visually.</p>
+<p>I'd want the whole thing to feel like a beautifully designed miniature gaming universe.</p>
+<p>Imagine a dark, sophisticated arcade with colourful three-dimensional game objects, expressive characters, satisfying animations and tactile sound effects.</p>
+<p>Each game would have its own recognisable visual identity.</p>
+<p>The pool balls look like polished resin. The chess pieces look carved. The heist game feels like a miniature animated crime film. The party games have exaggerated physics and facial expressions.</p>
+<p>I'd give the app five main screens.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home</strong></td>
+<td>Friends online, ongoing games and immediate invitations</td>
+</tr>
+<tr>
+<td><strong>Games</strong></td>
+<td>Explore the six gaming worlds</td>
+</tr>
+<tr>
+<td><strong>Party</strong></td>
+<td>Enter a persistent voice room and play together</td>
+</tr>
+<tr>
+<td><strong>Clubhouse</strong></td>
+<td>Your group's shared space, achievements and history</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td>Your character, statistics, collections and rivalries</td>
+</tr>
+</tbody>
+</table></div>
+<p>The main action on the home screen would simply be <strong>Play Together</strong>.</p></section>
+<section id="part-7"><h2><span>7.</span> The features I think could make it bigger than Plato</h2><h3>A. Games Night</h3>
+<p>This might be the most important feature in the entire app.</p>
+<p>You invite five friends and select how long you want to play.</p><ul>
+<li>10 minutes</li>
+<li>20 minutes</li>
+<li>30 minutes</li>
+<li>One hour</li>
+</ul>
+<p>The app creates an entire games night for you.</p>
+<p>For example, a 30-minute session might look like this.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Game</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mind Meld</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mini Golf</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Alibi</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Carry On</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Floor Wars</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The Heist</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>A surprise championship round</td>
+</tr>
+</tbody>
+</table></div>
+<p>There would be a running scoreboard, changing teams, bonus rounds, commentary and a final awards ceremony.</p>
+<p>Nobody has to organise anything.</p><h3>B. The Clubhouse</h3>
+<p>Every friendship group gets a permanent private space.</p>
+<p>You can decorate it together, display trophies, collect furniture and build up a shared history.</p>
+<p>Imagine opening your clubhouse and seeing:</p><ul>
+<li>The trophy from your first tournament.</li>
+<li>A replay of the most ridiculous goal your friend scored.</li>
+<li>Your longest winning streak.</li>
+<li>The friend responsible for the most failed heists.</li>
+<li>Your group's most-played game.</li>
+<li>The reigning pool champion.</li>
+</ul>
+<p>The emotional attachment to that space could become incredibly valuable.</p><h3>C. Instant invitations</h3>
+<p>I'd want someone to be able to send a WhatsApp link and have their friend playing within seconds, even if they've never downloaded the app.</p>
+<p>They could play as a guest in their browser, then download the app afterwards if they enjoyed themselves.</p>
+<p>Every invitation becomes an opportunity to acquire another player.</p><h3>D. Automatic highlights</h3>
+<p>The app recognises entertaining gameplay moments and creates short, shareable replays.</p><ul>
+<li>An impossible pool shot.</li>
+<li>A spectacular betrayal.</li>
+<li>A last-second escape.</li>
+<li>Four friends dropping a piano down a staircase.</li>
+<li>A comeback from an almost impossible position.</li>
+</ul>
+<p>Players choose whether to share them. Voice would only be included with consent.</p>
+<p>This is where I think a lot of organic growth could come from.</p><h3>E. Friendship statistics</h3>
+<p>I'd make statistics genuinely entertaining.</p>
+<p>Your profile with a particular friend might show:</p><blockquote>
+<p><strong>You and Adam</strong></p>
+<p>347 games played together<br/>
+182 wins · 165 losses<br/>
+89% cooperative success rate<br/>
+23 betrayals<br/>
+14 successful heists<br/>
+6 consecutive weeks playing together</p>
+<p>Best partnership game · Blind Driver<br/>
+Biggest rivalry · Pool</p>
+</blockquote>
+<p>Every friendship would develop its own little history.</p><h3>F. Playable challenges</h3>
+<p>Imagine receiving a message saying:</p><blockquote>
+<p>I just completed this course in 18.4 seconds. I guarantee you can't beat it.</p>
+</blockquote>
+<p>You tap the link and immediately attempt the exact same challenge.</p>
+<p>I'd extend this to pool trick shots, darts, puzzles, racing, basketball and dozens of other games.</p><h3>G. Create your own games night</h3>
+<p>Eventually, players could create their own question packs, obstacle courses, tournaments, house rules and game combinations.</p>
+<p>A friendship group could establish its own annual championship with its own ridiculous rules.</p><h3>H. Games for different relationships</h3>
+<p>The app would understand that different people want different experiences.</p><ul>
+<li><strong>Couples</strong> get cooperative adventures and chemistry games.</li>
+<li><strong>Best friends</strong> get rivalries and ridiculous challenges.</li>
+<li><strong>Families</strong> get accessible classics and party games.</li>
+<li><strong>Large groups</strong> get social deduction and tournaments.</li>
+<li><strong>Long-distance friendships</strong> get persistent worlds and turn-based games.</li>
+</ul>
+<p>That expands the potential audience considerably.</p></section>
+<section id="part-8"><h2><span>8.</span> How big would the app be?</h2>
+<p>I wouldn't launch with all 66 games.</p>
+<p>I'd want the first version to feel exceptionally polished.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align:right">Games</th>
+<th style="text-align:right">Target initial download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early release</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">50–80 MB</td>
+</tr>
+<tr>
+<td>Public launch</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">80–150 MB</td>
+</tr>
+<tr>
+<td>Established product</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">120–200 MB</td>
+</tr>
+<tr>
+<td>Mature platform</td>
+<td style="text-align:right">66+</td>
+<td style="text-align:right">150–250 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are design targets, assuming additional game assets download when needed. Someone who plays everything could eventually use 500 MB to 1.5 GB of storage.</p>
+<p>For comparison, Plato's current UK iPhone listing is approximately 345 MB.</p><h3>My launch selection</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Classics</th>
+<th>Original games</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pool</td>
+<td>The Heist</td>
+</tr>
+<tr>
+<td>Crazy Eights</td>
+<td>Blind Driver</td>
+</tr>
+<tr>
+<td>Mini Golf</td>
+<td>Carry On</td>
+</tr>
+<tr>
+<td>Chess</td>
+<td>The Alibi</td>
+</tr>
+<tr>
+<td>Ludo</td>
+<td>Mind Meld</td>
+</tr>
+<tr>
+<td>Darts</td>
+<td>Floor Wars</td>
+</tr>
+<tr>
+<td>Sea Battle</td>
+<td>One Brain</td>
+</tr>
+<tr>
+<td>Table Football</td>
+<td>Trust Issues</td>
+</tr>
+</tbody>
+</table></div>
+<p>I'd also include Games Night, basic clubhouses, voice chat, instant invitations and friendship statistics from day one.</p>
+<p>Those are the features that give the product its identity.</p></section>
+<section id="part-9"><h2><span>9.</span> How would we make money?</h2>
+<p>I'd keep every core game completely free.</p>
+<p>The business would be built around personalisation, social identity and shared experiences.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align:right">Suggested price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avatar outfits</td>
+<td style="text-align:right">£0.99–£4.99</td>
+</tr>
+<tr>
+<td>Premium pool cues and tables</td>
+<td style="text-align:right">£1.99–£7.99</td>
+</tr>
+<tr>
+<td>Animated profile themes</td>
+<td style="text-align:right">£1.99–£4.99</td>
+</tr>
+<tr>
+<td>Clubhouse furniture</td>
+<td style="text-align:right">£0.99–£4.99</td>
+</tr>
+<tr>
+<td>Complete clubhouse environments</td>
+<td style="text-align:right">£4.99–£14.99</td>
+</tr>
+<tr>
+<td>Seasonal cosmetic collections</td>
+<td style="text-align:right">£4.99–£9.99</td>
+</tr>
+<tr>
+<td>Premium membership</td>
+<td style="text-align:right">£3.99/month</td>
+</tr>
+<tr>
+<td>Group membership covering up to 8 friends</td>
+<td style="text-align:right">£9.99/month</td>
+</tr>
+</tbody>
+</table></div>
+<p>The group membership particularly interests me. One person could upgrade the experience for their entire friendship group.</p>
+<p>I'd avoid forced adverts, energy systems and paid competitive advantages.</p><h3>What could that generate?</h3>
+<p>Assuming 3% of monthly active players spend an average of £5 per month.</p><div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">Monthly active players</th>
+<th style="text-align:right">Monthly revenue</th>
+<th style="text-align:right">Annual revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right">£1,500</td>
+<td style="text-align:right">£18,000</td>
+</tr>
+<tr>
+<td style="text-align:right">50,000</td>
+<td style="text-align:right">£7,500</td>
+<td style="text-align:right">£90,000</td>
+</tr>
+<tr>
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">£15,000</td>
+<td style="text-align:right">£180,000</td>
+</tr>
+<tr>
+<td style="text-align:right">500,000</td>
+<td style="text-align:right">£75,000</td>
+<td style="text-align:right">£900,000</td>
+</tr>
+<tr>
+<td style="text-align:right">1 million</td>
+<td style="text-align:right">£150,000</td>
+<td style="text-align:right">£1.8 million</td>
+</tr>
+<tr>
+<td style="text-align:right">5 million</td>
+<td style="text-align:right">£750,000</td>
+<td style="text-align:right">£9 million</td>
+</tr>
+<tr>
+<td style="text-align:right">10 million</td>
+<td style="text-align:right">£1.5 million</td>
+<td style="text-align:right">£18 million</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are illustrative gross sales scenarios before store fees, taxes and operating costs. The conversion rate and spending assumptions would need to be proven.</p></section>
+<section id="part-10"><h2><span>10.</span> What I think would actually make it successful</h2>
+<p>I wouldn't measure our early success by how many individuals downloaded the app.</p>
+<p>I'd measure how many <strong>friendship groups adopted it as somewhere they regularly spend time together.</strong></p>
+<p>There is a massive difference between someone downloading a game, playing it twice and forgetting about it, and six friends deciding that every Thursday evening is their games night.</p>
+<p>The latter creates its own reason to return.</p>
+<p>If I had to prioritise everything I've described, these would be my five biggest bets.</p><ol>
+<li><strong>The Heist</strong>, the flagship game people tell their friends about.</li>
+<li><strong>Games Night</strong>, the feature that makes organising entertainment effortless.</li>
+<li><strong>The Clubhouse</strong>, the place where friendships develop a shared history.</li>
+<li><strong>Instant invitations</strong>, allowing new people to play immediately.</li>
+<li><strong>Genuinely funny cooperative games</strong>, where even losing is entertaining.</li>
+</ol>
+<p>I think the biggest opportunity is to become <strong>the digital equivalent of going round to your friend's house for the evening.</strong></p>
+<p>Sometimes you play pool. Sometimes you play cards. Sometimes you spend 45 minutes laughing at something completely ridiculous that happened while trying to rob a fictional bank.</p>
+<p>And sometimes you just sit there talking while playing something in the background.</p>
+<p>That's the product I'd want to create.</p></section></main>
+</body>
+</html>
